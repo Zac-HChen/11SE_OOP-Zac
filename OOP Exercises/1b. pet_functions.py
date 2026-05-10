@@ -33,3 +33,17 @@ print(age)
 #2. Ask the user for a credit card number and let them know if it is valid
 #3. If the credit card is valid then reduce balance by $39
 #4. Write and test a function to vaccinate Bonnie 
+
+card_num = input(verify_credit_card )
+if len(card_num) == 19:
+    if len(card_num.split()) == 4:
+      print("Real card!")
+      account_balance -= 39
+      print(account_balance)
+else: 
+  print("Invalid card, try again!")
+
+def vaccinate():
+  global vaccinated
+  vaccinated = True
+print(vaccinated)
