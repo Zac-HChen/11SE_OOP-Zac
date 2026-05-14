@@ -34,7 +34,7 @@ print(p2.vaccinated)
 p2.owner_name = "John"
 p2.ccard = "4288 9732 5484 1810"
 p2.billing_address = "21 Park Drive, The Shire 3695"
-p2.account_balance = 0
+p2.account_balance = 195.45
 
 print(p2.owner_name)
 print(p2.ccard)

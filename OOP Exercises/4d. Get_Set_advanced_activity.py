@@ -35,6 +35,9 @@ class Pet:
         else:
             print('Please enter a number for weight')
 
+    def have_birthday(self):
+        self.age += 1
+
     def __str__(self):
         payment_status = 'unregistered'
         if len(self.__ccard) == 19:
@@ -46,9 +49,17 @@ class Pet:
 p1 = Pet(name='Bonnie', category='Dog')
 p2 = Pet('Clyde','Cat','Persian',12)
 p3 = Pet('Cindy', 'Dog',age = 3)
+p4 = Pet(category = "Dog", name = "Duck", age = 5)
+p5 = Pet("Chris P. Bacon", "Pig", 3)
 
 
-pets = [p1,p2,p3]
+pets = [p1,p2,p3,p4,p5]
+
+for pet in pets:
+    pet.have_birthday()
+    if pet.get_category() == "Dog":
+        print(pet)
+        print('')
 
 
 #ACTIVITIES:
