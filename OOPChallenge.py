@@ -1,3 +1,17 @@
+###*/*CHECKLIST*\*
+## IMPORTANT
+#Form a stats system for the player with a round function and int function that caps at 100 total points
+#Create a simple weapon list for the player's characters
+#Create a number of status effects that can be applied to enemies
+#Form a turn based combat that allows the player to pick their attack type
+#Create a difficulty multiplier that scales with every encounter
+#Create a critical attack system
+#Allow post-combat rewards after every encounter
+
+## NOT AS IMPORTANT
+# Create lore for the action
+
+
 import random # Imports the random module for use in damage calculations, enemy generation, and effect chances
 
 ## PLAYER INFORMATION SECTION
