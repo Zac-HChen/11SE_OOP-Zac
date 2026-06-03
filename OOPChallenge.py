@@ -12,13 +12,13 @@
 import random
 
 ## PLAYER INFORMATION SECTION
-difficulty_multiplier = 0
+difficulty_multiplier = 1 # Changes the enemy's health, damage, and shield depending on chance after every victorious battle
 
-class Fighter:
+class Fighter: # Creates the base class that the player will be running off
     def __init__(self,name, base_health, weapon, shield):
         self.name = name
-        self._health = base_health
-        self.weapon = weapon
+        self._health = base_health # Important component for later, used in 'added_health, which uses stats to form the player's health'
+        self.weapon = weapon 
         self.shield = shield
 
     ## PLAYER STATISTICS DEFINITIONS
@@ -38,10 +38,10 @@ class Fighter:
             print("You've applied the correct amount of stats!")
 
 def calculate_player_health(base_health, endurance, agility):
-    return base_health + random.randint(endurance/2, endurance*2) + random.randint(agility/2, agility*2)
+    return base_health + random.randint(int(endurance/2), int(endurance*2)) + random.randint(int(agility/2), int(agility*2))
 
 def calculate_player_shield(shield, endurance):
-    return shield + random.randint(endurance/2, endurance*2)
+    return shield + random.randint(int(endurance/2), int(endurance*2))
 
     ## COMBAT FUNCTION
 class Fighter:
@@ -104,34 +104,61 @@ def random_shield(difficulty_multiplier):
          
 enemy_names = ["Orc Warrior", "Orc Fighter", "Dwarf Knight", "Dwarf Mercenary", "Assassin", "Skeleton Combatant", "Troll Lurker"]
 
-## STATUS EFFECTS
-
-class Status:
-    def __init__(self,)
-
 ## WEAPONS LIST
 
 class Weapon:
-    def __init__(self,wdamage, wspecial_damage):
+    def __init__(self,wname, wdamage, wspecial_damage, wlore):
+        self.wname = wname
         self.wdamage = wdamage
         self.wspecial_damage = wspecial_damage
+        self.wlore - wlore
 
-Longsword = Weapon(30, 45)
-Halberd = Weapon(40, 35)
-Smallsword = Weapon(20, 50)
-Rapier = Weapon(28, 50)
-DarkSpear = Weapon(70, 0)
-Buckler = Weapon(20, 70)
-MorningStar = Weapon(40, 40)
-Katana = Weapon(37, 39)
-WarAxe = Weapon(41, 38)
-MeteorHammer = Weapon(27, 48)
+Longsword = Weapon("Longsword", 30, 45, "Crafted by a human expert blacksmith, this blade was made for prolonged use, it's consistent and reliable. It is your best friend.")
+Halberd = Weapon("Halberd", 40, 35, "This weapon is antique to non-combatants, its blade and spikes are incredible, but showy attacks seem to weaken it.")
+Smallsword = Weapon("Smallsword", 20, 50, "The evolution of the rapier, considered worse in combat than its predecessor, though. Inflicts BLEEDING.")
+Rapier = Weapon("Rapier", 28, 50, "The predecessor to the smallsword, ")
+DarkSpear = Weapon("Dark Spear", 70, 0)
+Buckler = Weapon("Buckler", 20, 70)
+MorningStar = Weapon("Morning Star", 40, 40)
+Katana = Weapon("Katana", 37, 39)
+WarAxe = Weapon("War Axe", 41, 38)
+MeteorHammer = Weapon("Meteor Hammer", 27, 48)
 
 Weaponlist = [Longsword, Halberd, Smallsword, Rapier, DarkSpear, Buckler, MorningStar, Katana, WarAxe, MeteorHammer]
 
 ## PLAYERS WEAPON SELECTION
 
+for i, weapon in enumerate(Weaponlist):
+    print(f"{i+1}: {weapon.wname}")
 
+user_input = input("Enter weapon number to select, or 'i' followed by number for info: ").strip().lower()
+
+if user_input.startswith('i'): # Try to get the index after 'i'
+    index_str = user_input[1:]
+    if index_str.isdigit():
+        index = int(index_str) - 1  # Subtract 1 for zero-based index
+        if 0 <= index < len(Weaponlist):
+            weapon = Weaponlist[index]
+            print(f"Info about {weapon.wname}:") 
+            # Here you’d print the additional info you have about the weapon
+            # For now, you could print weapon damage as example:
+            print(f"Damage: {weapon.wdamage}, Special Damage: {weapon.wspecial_damage}")
+        else:
+            print("Invalid weapon number for info.")
+    else:
+        print("Please provide a number after 'i' for info.")
+else:
+    # Assume they entered just a number to select
+    if user_input.isdigit():
+        index = int(user_input) - 1
+        if 0 <= index < len(Weaponlist):
+            weapon = Weaponlist[index]
+            print(f"You have selected: {weapon.wname}")
+            # Continue with selection logic here
+        else:
+            print("Invalid weapon number selected.")
+    else:
+        print("Invalid input format. Please enter a number or 'i' followed by a number.")
 
 ## BASE STATS SECTION  
 
