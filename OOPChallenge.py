@@ -166,6 +166,14 @@ MeteorHammer = Weapon("Meteor Hammer", 27, 48, "It's really just a rope and scra
 
 Weaponlist = [Longsword, Halberd, Smallsword, Rapier, DarkSpear, Buckler, MorningStar, Katana, WarAxe, MeteorHammer] # Master list used to display weapon selection and look up by index
 
+## LOREDUMP TIME!!!!! YIPEEEEEE YIPEEEEEE YIPEEE I'M LOSING MY MIDNDDDDDDDNDDNDNDNDNDND IT'S 9:30PM AND I'M STILL NOT DONE WITH THIS!!!!!
+
+print("It's a weird world, really. Growing up, You wanted to be a warrior, an adventurer. For years, it was fruitless, no guild wanted You, no party wanted to accept a kid whose movtivation ran on hopes and dreams... But you didn't need anybody else.")
+print(" ")
+print("In front of You laid a chest. An elder had told them 'That chest, it's enchanted. If you try to take more than one weapon, it'll bite your hand straight off, don't be stupid, kid.'")
+print(" ")
+print("With the warning floating in the back of their mind, they could finally choose one of 10 weapons. Any of these weapons could fulfill their dreams, and they can choose now.")
+
 ## PLAYERS WEAPON SELECTION
 
 weapon_selected = False
