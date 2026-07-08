@@ -40,7 +40,6 @@ class Pet:
         else:
             print(self.name, "human age is unknown.")
 
-    
 p1 = Pet(name = 'Bonnie', category = 'Cat', age = 10)
 p1.have_birthday()
 p1.vaccinate()
